@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090414">
+<title>Moon Linux — Beyond the Ordinary</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--bg:#080411;--panel:#120a20;--panel2:#1a0d2d;--purple:#a855f7;--pink:#e879f9;--violet:#7c3aed;--text:#f7efff;--muted:#b7a8c9;--line:rgba(205,158,255,.17);--glow:0 0 35px rgba(168,85,247,.24)}
+*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+body{font-family:Inter, sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 15% 10%,rgba(124,58,237,.22),transparent 40%),radial-gradient(ellipse at 85% 45%,rgba(192,38,211,.12),transparent 38%),linear-gradient(145deg,#080411,#10071c 55%,#080411)}
+#particles{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.nav{position:fixed;z-index:20;top:14px;left:50%;transform:translateX(-50%);width:min(1100px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;padding:11px 14px 11px 18px;border:1px solid var(--line);border-radius:18px;background:rgba(13,6,24,.76);backdrop-filter:blur(18px);box-shadow:var(--glow)}
+.brand{font:700 17px "Space Grotesk";letter-spacing:.4px}.brand span{color:var(--pink)}
+.navlinks{display:flex;align-items:center;gap:7px}
+.navlinks a,.sound-btn{font-size:12px;color:var(--muted);padding:10px 12px;border-radius:11px;transition:.25s}
+.navlinks a:hover,.sound-btn:hover{color:white;background:rgba(168,85,247,.15)}
+.sound-btn{border:1px solid var(--line);background:transparent;cursor:pointer}
+.menu{display:none;background:transparent;border:0;color:white;font-size:23px}
+section{width:min(1100px,calc(100% - 36px));margin:auto;position:relative}
+.hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding:130px 0 80px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:99px;padding:9px 15px;color:#dfc6ff;background:rgba(168,85,247,.08);font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.dot{width:7px;height:7px;background:#d879ff;border-radius:50%;box-shadow:0 0 13px #d879ff;animation:pulse 1.5s infinite}
+h1{font:700 clamp(54px,10vw,112px)/.94 "Space Grotesk";letter-spacing:-6px;margin:27px 0 20px}
+h1 .shine{background:linear-gradient(100deg,#fff 10%,#d8a5ff 45%,#9d5cff 75%,#f0abfc);background-clip:text;color:transparent;filter:drop-shadow(0 0 24px rgba(168,85,247,.3))}
+.hero p{max-width:650px;margin:0 auto;color:var(--muted);font-size:16px;line-height:1.85}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 20px;border-radius:13px;border:1px solid var(--line);font-size:13px;font-weight:700;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s;position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-4px);box-shadow:0 12px 35px rgba(168,85,247,.25)}
+.primary{background:linear-gradient(110deg,#7c3aed,#c026d3);border-color:transparent;color:white}
+.secondary{background:rgba(255,255,255,.035);color:#eadcff}
+.btn.loading{pointer-events:none;opacity:.8}
+.btn.loading:after{content:"";width:13px;height:13px;border:2px solid #fff;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+.orbit-wrap{width:170px;height:170px;margin:50px auto 0;position:relative;display:grid;place-items:center}
+.moon{width:105px;height:105px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0,#e8c7ff 12%,#b66bff 38%,#6d28d9 75%);box-shadow:0 0 35px #a855f7,0 0 90px rgba(168,85,247,.38);position:relative}
+.moon:after{content:"";position:absolute;width:88px;height:88px;border-radius:50%;background:#10071c;left:32px;top:-10px;box-shadow:-8px 10px 20px rgba(8,4,17,.5)}
+.orbit{position:absolute;inset:0;border:1px solid rgba(216,180,254,.35);border-radius:50%;animation:spin 13s linear infinite}
+.orbit:after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#f0abfc;top:17px;left:23px;box-shadow:0 0 18px #e879f9}
+.scrollhint{margin-top:30px;color:#8d7b9f;font-size:10px;letter-spacing:3px;text-transform:uppercase}
+.section{padding:105px 0}
+.section-head{margin-bottom:35px}
+.kicker{color:var(--pink);font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:800}
+h2{font:700 clamp(32px,5vw,54px)/1.08 "Space Grotesk";letter-spacing:-2px;margin:12px 0}
+.sub{color:var(--muted);line-height:1.8;max-width:650px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{padding:25px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,rgba(35,18,55,.78),rgba(15,8,25,.85));box-shadow:inset 0 1px rgba(255,255,255,.04);transition:.3s;min-height:190px}
+.card:hover{transform:translateY(-7px);border-color:rgba(216,180,254,.48);box-shadow:var(--glow)}
+.card .icon{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;background:rgba(168,85,247,.16);font-size:21px;margin-bottom:18px}
+.card h3{font:700 17px "Space Grotesk";margin-bottom:10px}.card p{font-size:12px;line-height:1.8;color:var(--muted)}
+.feature-strip{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:stretch}
+.terminal{border:1px solid var(--line);border-radius:19px;background:#090610;padding:23px;box-shadow:var(--glow);font:12px/2 "Space Grotesk";color:#d7c2ef;overflow:hidden}
+.terminal .bar{display:flex;gap:6px;margin-bottom:18px}.terminal .bar i{width:8px;height:8px;border-radius:50%;background:#a855f7}.terminal .bar i:nth-child(2){background:#d879ff}.terminal .bar i:nth-child(3){background:#6d28d9}
+.terminal b{color:#e879f9}.terminal .green{color:#c4ffdc}
+.info-panel{padding:27px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,rgba(124,58,237,.18),rgba(18,10,32,.9))}
+.info-panel h3{font:700 22px "Space Grotesk";margin-bottom:13px}.info-panel p{font-size:13px;color:var(--muted);line-height:1.9}
+.repo-panel{border:1px solid rgba(216,180,254,.25);border-radius:22px;padding:28px;background:linear-gradient(130deg,rgba(124,58,237,.2),rgba(26,13,45,.8));box-shadow:var(--glow)}
+.repo-top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.repo-name{font:700 23px "Space Grotesk"}.repo-name span{color:var(--pink)}
+.repo-desc{color:var(--muted);font-size:13px;line-height:1.8;margin:10px 0 22px}
+.folder-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.folder{display:block;border:1px solid var(--line);border-radius:15px;padding:17px;background:rgba(8,4,17,.55);transition:.25s}
+.folder:hover{transform:translateY(-4px);border-color:#c084fc;background:rgba(124,58,237,.16)}
+.folder strong{display:block;font-size:14px;margin:8px 0 4px}.folder small{font-size:11px;color:var(--muted)}
+#repoStatus{font-size:12px;color:#d7c2ef;margin-top:17px;min-height:20px}
+.file-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.file-item{font-size:12px;color:#e8d5ff;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(8,4,17,.45);overflow-wrap:anywhere}
+.file-item:hover{border-color:#c084fc}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.contact a{display:flex;align-items:center;gap:13px;padding:18px;border:1px solid var(--line);border-radius:15px;background:rgba(24,12,39,.7);transition:.25s}
+.contact a:hover{border-color:#c084fc;transform:translateY(-3px)}
+.contact .cicon{font-size:22px}.contact small{display:block;color:var(--muted);font-size:10px;margin-bottom:4px}.contact strong{font-size:13px;overflow-wrap:anywhere}
+footer{width:min(1100px,calc(100% - 36px));margin:20px auto 0;border-top:1px solid var(--line);padding:25px 0 35px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#8f7ca4;font-size:11px}
+.reveal{opacity:0;transform:translateY(35px);filter:blur(7px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1),filter .8s}
+.reveal.visible{opacity:1;transform:translateY(0);filter:blur(0)}
+.typing{display:inline-block;overflow:hidden;white-space:nowrap;border-right:2px solid #e879f9;max-width:0;vertical-align:bottom}
+.typing.visible{animation:type 2.2s steps(28,end) forwards,blink .7s step-end infinite}
+#topBtn{position:fixed;right:18px;bottom:18px;width:43px;height:43px;border-radius:13px;border:1px solid var(--line);background:rgba(25,12,40,.85);color:white;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;z-index:10}
+#topBtn.show{opacity:1;pointer-events:auto}
+.loader{position:fixed;inset:0;background:#080411;z-index:99;display:grid;place-items:center;transition:opacity .7s,visibility .7s}
+.loader.done{opacity:0;visibility:hidden}
+.loader-inner{text-align:center}.loader-logo{font:800 34px "Space Grotesk";letter-spacing:3px}.loader-logo span{color:#c084fc}
+.load-track{width:190px;height:3px;background:#241532;border-radius:9px;margin:22px auto 10px;overflow:hidden}.load-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7c3aed,#e879f9);animation:load 1.5s ease forwards}
+.loader small{color:#9f8bb3;font-size:10px;letter-spacing:3px}
+@keyframes load{to{width:100%}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{opacity:.35;transform:scale(.75)}}@keyframes type{to{max-width:100%}}@keyframes blink{50%{border-color:transparent}}
+@media(max-width:760px){.navlinks{display:none;position:absolute;top:60px;left:0;right:0;padding:10px;border:1px solid var(--line);border-radius:15px;background:#10071c;flex-direction:column;align-items:stretch}.navlinks.open{display:flex}.menu{display:block}.sound-btn{margin-left:auto;margin-right:12px}.grid{grid-template-columns:1fr 1fr}.feature-strip{grid-template-columns:1fr}.folder-grid{grid-template-columns:1fr}.contact{grid-template-columns:1fr}h1{letter-spacing:-3px}.section{padding:75px 0}}
+@media(max-width:450px){.grid{grid-template-columns:1fr}.hero p{font-size:14px}.repo-panel{padding:19px}.repo-top .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Moon Search + Google account dashboard */
+.dashboard{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}
+.searchbox,.accountbox{border:1px solid var(--line);border-radius:20px;padding:23px;background:linear-gradient(145deg,rgba(35,18,55,.9),rgba(12,6,21,.94));box-shadow:var(--glow)}
+.search-form{display:flex;gap:9px;margin:17px 0 13px}
+.search-form input{min-width:0;flex:1;background:rgba(5,3,12,.8);border:1px solid rgba(205,158,255,.28);border-radius:12px;padding:14px;color:#fff;font:14px Inter;outline:none}
+.search-form input:focus{border-color:#c084fc;box-shadow:0 0 0 3px rgba(168,85,247,.13)}
+.search-form input::placeholder{color:#806d94}
+.search-tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{border:1px solid var(--line);background:rgba(168,85,247,.1);color:#dfc6ff;padding:7px 11px;border-radius:99px;font-size:11px;cursor:pointer;transition:.2s}
+.tag:hover{background:rgba(168,85,247,.25);border-color:#c084fc;transform:translateY(-2px)}
+.dash-label{font-size:10px;color:#c084fc;letter-spacing:2px;text-transform:uppercase;font-weight:800}
+.accountbox h3{font:700 20px "Space Grotesk";margin:10px 0}
+.accountbox p{font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:16px}
+.google-btn-wrap{min-height:42px;display:flex;align-items:center}
+#googleStatus{font-size:11px;line-height:1.7;color:#cbb9dd;margin-top:12px;overflow-wrap:anywhere}
+#googleUser{display:none;margin-top:14px;padding:12px;border-radius:12px;background:rgba(168,85,247,.1);border:1px solid var(--line);font-size:12px}
+.search-shortcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:15px}
+.shortcut{border:1px solid var(--line);border-radius:12px;padding:12px;background:rgba(8,4,17,.5);font-size:11px;color:#d9c8ed}
+.shortcut b{display:block;color:white;font-size:12px;margin-bottom:4px}
+@media(max-width:760px){.dashboard{grid-template-columns:1fr}.search-form{flex-direction:column}.search-form .btn{width:100%}.search-shortcuts{grid-template-columns:1fr 1fr}}
+
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+<div class="loader" id="loader"><div class="loader-inner"><div class="loader-logo">MOON<span> LINUX</span></div><div class="load-track"><i></i></div><small>INITIALIZING EXPERIENCE</small></div></div>
+
+<header class="nav">
+  <a class="brand" href="#home">MOON<span> LINUX</span></a>
+  <button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
+  <nav class="navlinks" id="navlinks">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#features">Features</a><a href="#search">Search</a><a href="#github">GitHub</a><a href="#contact">Contact</a>
+  </nav>
+  <button class="sound-btn" id="soundBtn">♫ Sound: Off</button>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div>
+  <div class="eyebrow reveal"><span class="dot"></span> A new Linux experience</div>
+  <h1 class="reveal"><span class="shine">MOON<br>LINUX</span></h1>
+  <p class="reveal">A custom Linux experience built around freedom, personalization, and a clean desktop. <span class="typing" id="heroTyping">Your system. Your universe.</span></p>
+  <div class="actions reveal">
+   <a class="btn primary" href="#about" data-sound>Explore Moon Linux <span>↗</span></a>
+   <a class="btn secondary" href="#github" data-sound>⌘ View GitHub</a>
+  </div>
+  <div class="orbit-wrap reveal"><div class="orbit"></div><div class="moon"></div></div>
+  <div class="scrollhint reveal">Scroll to explore · ↓</div>
+ </div>
+</section>
+
+<section class="section" id="about">
+ <div class="section-head reveal"><div class="kicker">01 / About the project</div><h2>Built for your <span style="color:#c084fc">own universe.</span></h2><p class="sub">Moon Linux is a custom operating-system project focused on a personal, modern, and flexible Linux desktop. The goal is to make the experience feel at home while keeping the power and openness of Linux.</p></div>
+ <div class="feature-strip">
+  <div class="terminal reveal"><div class="bar"><i></i><i></i><i></i></div>
+   <div><b>moon@system</b>:~$ moonfetch</div>
+   <div>OS: <span class="green">Moon Linux</span></div><div>Kernel: Linux</div><div>Desktop: Customizable</div><div>Theme: <span class="green">Purple / Midnight</span></div><div>Philosophy: Open • Personal • Flexible</div><div><b>moon@system</b>:~$ <span class="green">_</span></div>
+  </div>
+  <div class="info-panel reveal"><h3>Open by design.</h3><p>Explore the project, inspect its source, and follow development through GitHub. Moon Linux is a work in progress: features, compatibility, and release details may change as development continues.</p><br><a class="btn secondary" href="https://github.com/tokemekiai/my_html" target="_blank" rel="noopener">Open project repository ↗</a></div>
+ </div>
+</section>
+
+<section class="section" id="features">
+ <div class="section-head reveal"><div class="kicker">02 / Project vision</div><h2>Make Linux feel <span style="color:#c084fc">like yours.</span></h2><p class="sub">A flexible foundation with a distinctive visual identity and room to grow.</p></div>
+ <div class="grid">
+  <article class="card reveal"><div class="icon">✦</div><h3>Custom desktop</h3><p>A personalized desktop direction with a consistent Moon Linux look, layout, and visual language.</p></article>
+  <article class="card reveal"><div class="icon">◈</div><h3>Purple atmosphere</h3><p>Midnight backgrounds, purple highlights, soft glow, and a clean interface built around readability.</p></article>
+  <article class="card reveal"><div class="icon">⌘</div><h3>Linux foundation</h3><p>Built around the flexibility of Linux, with a project structure that can evolve over time.</p></article>
+  <article class="card reveal"><div class="icon">⚙</div><h3>Personalization</h3><p>A vision for configurable themes, desktop settings, and a user-focused experience.</p></article>
+  <article class="card reveal"><div class="icon">⌁</div><h3>Developer friendly</h3><p>Keep project files organized and make the source easy to browse, maintain, and improve.</p></article>
+  <article class="card reveal"><div class="icon">∞</div><h3>Growing project</h3><p>Moon Linux is an ongoing concept. Follow the repository for source updates and future additions.</p></article>
+ </div>
+</section>
+
+
+<section class="section" id="search">
+ <div class="section-head reveal"><div class="kicker">03 / Moon dashboard</div><h2>Search the web. <span style="color:#c084fc">Stay connected.</span></h2><p class="sub">A built-in Google search launcher and Google account sign-in area, styled to match the Moon Linux dashboard.</p></div>
+ <div class="dashboard">
+  <div class="searchbox reveal">
+   <div class="dash-label">⌕ Google web search</div>
+   <h3 style="font:700 22px 'Space Grotesk';margin-top:9px">What are you looking for?</h3>
+   <form class="search-form" id="googleSearchForm" action="https://www.google.com/search" method="GET" target="_blank">
+    <input id="googleQuery" type="search" name="q" placeholder="Search Google..." autocomplete="off" aria-label="Search Google" required>
+    <button class="btn primary" type="submit">Search ↗</button>
+   </form>
+   <div class="search-tags" aria-label="Search suggestions">
+    <button class="tag" type="button" data-query="Moon Linux">Moon Linux</button>
+    <button class="tag" type="button" data-query="Linux kernel documentation">Linux docs</button>
+    <button class="tag" type="button" data-query="Python programming">Python</button>
+    <button class="tag" type="button" data-query="Debian documentation">Debian</button>
+    <button class="tag" type="button" data-query="Kali Linux tools">Kali Linux</button>
+   </div>
+   <div class="search-shortcuts">
+    <a class="shortcut" href="https://www.google.com/" target="_blank" rel="noopener"><b>Google</b>Search home ↗</a>
+    <a class="shortcut" href="https://images.google.com/" target="_blank" rel="noopener"><b>Images</b>Google Images ↗</a>
+    <a class="shortcut" href="https://news.google.com/" target="_blank" rel="noopener"><b>News</b>Google News ↗</a>
+   </div>
+  </div>
+  <div class="accountbox reveal">
+   <div class="dash-label">◉ Google account</div>
+   <h3>Sign in with Google</h3>
+   <p>Use Google's official sign-in window. Moon Linux never asks for or stores your Google password. A real website sign-in needs your own Google OAuth client ID and a server endpoint to verify the sign-in securely.</p>
+   <div class="google-btn-wrap" id="googleButton"><button class="btn secondary" type="button" id="googleSetupButton">Configure Google sign-in</button></div>
+   <div id="googleUser"></div>
+   <div id="googleStatus">Google sign-in is not configured yet. Add your Google OAuth Web Client ID in the JavaScript configuration to enable the official button.</div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="github">
+ <div class="section-head reveal"><div class="kicker">04 / Source code</div><h2>The project lives on <span style="color:#c084fc">GitHub.</span></h2><p class="sub">Browse the repository and open the HTML, CSS, and JavaScript folders. The folder buttons below link directly to the matching locations in your repo.</p></div>
+ <div class="repo-panel reveal">
+  <div class="repo-top"><div class="repo-name">⌘ <span>tokemekiai</span> / my_html</div><a class="btn primary" href="https://github.com/tokemekiai/my_html" target="_blank" rel="noopener">Open Repository ↗</a></div>
+  <p class="repo-desc">Moon Linux website source and related project files. Select a folder to browse its contents on GitHub.</p>
+  <div class="folder-grid">
+   <a class="folder" href="https://github.com/tokemekiai/my_html/tree/main/Html" target="_blank" rel="noopener"><div>📄</div><strong>Html</strong><small>Pages and markup</small></a>
+   <a class="folder" href="https://github.com/tokemekiai/my_html/tree/main/Css" target="_blank" rel="noopener"><div>🎨</div><strong>Css</strong><small>Styles and themes</small></a>
+   <a class="folder" href="https://github.com/tokemekiai/my_html/tree/main/Js" target="_blank" rel="noopener"><div>⚡</div><strong>Js</strong><small>Scripts and interactions</small></a>
+  </div>
+  <div id="repoStatus">Repository folder links are ready. If your default branch is not main, update the links in this HTML.</div>
+  <div class="actions" style="justify-content:flex-start;margin-top:18px"><a class="btn secondary" href="https://github.com/tokemekiai/my_html/archive/refs/heads/main.zip" target="_blank" rel="noopener">↓ Download repository ZIP</a><a class="btn secondary" href="https://github.com/tokemekiai/my_html" target="_blank" rel="noopener">Browse all files ↗</a></div>
+ </div>
+</section>
+
+<section class="section" id="contact">
+ <div class="section-head reveal"><div class="kicker">05 / Creator</div><h2>Created with a <span style="color:#c084fc">vision.</span></h2><p class="sub">Moon Linux project presentation by the TokemekiAi creator.</p></div>
+ <div class="info-panel reveal" style="margin-bottom:18px"><div class="kicker">Project creator</div><h3 style="font-size:27px;margin-top:9px">Elijah Atienza</h3><p>CEO of <strong style="color:#e9d5ff">TokemekiAi</strong></p></div>
+ <div class="contact reveal">
+  <a href="mailto:tokemekiai@gmail.com?subject=Moon%20Linux%20Project"><span class="cicon">✉</span><span><small>Email</small><strong>tokemekiai@gmail.com</strong></span></a>
+  <a href="tel:+639101252488"><span class="cicon">☎</span><span><small>Phone</small><strong>+63 910 125 2488</strong></span></a>
+  <a href="https://github.com/tokemekiai/my_html" target="_blank" rel="noopener"><span class="cicon">⌘</span><span><small>GitHub repository</small><strong>github.com/tokemekiai/my_html</strong></span></a>
+  <a href="mailto:tokemekiai@gmail.com"><span class="cicon">✧</span><span><small>Company</small><strong>TokemekiAi</strong></span></a>
+ </div>
+</section>
+</main>
+<footer><span>© 2026 Moon Linux · A custom OS project</span><span>Designed by Elijah Atienza · TokemekiAi</span></footer>
+<button id="topBtn" aria-label="Back to top">↑</button>
+
+<script>
+/* Moon Linux UI interactions */
+const loader=document.getElementById('loader');
+window.addEventListener('load',()=>setTimeout(()=>loader.classList.add('done'),1550));
+
+/* Scroll reveals: elements fade in when entering and fade out when leaving,
+   whether the visitor scrolls up or down. */
+const revealObserver=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  entry.target.classList.toggle('visible',entry.isIntersecting);
+  if(entry.isIntersecting && entry.target.id==='heroTyping') entry.target.classList.add('visible');
+ });
+},{threshold:.16,rootMargin:'0px 0px -35px 0px'});
+document.querySelectorAll('.reveal,#heroTyping').forEach(el=>revealObserver.observe(el));
+
+const nav=document.getElementById('navlinks');
+document.getElementById('menuBtn').addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+const topBtn=document.getElementById('topBtn');
+window.addEventListener('scroll',()=>topBtn.classList.toggle('show',window.scrollY>500));
+topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+/* Optional synthesized UI sounds. No audio files or external sound assets needed. */
+let soundOn=false,audioCtx=null;
+function beep(freq=520,duration=.055){
+ if(!soundOn)return;
+ try{audioCtx ||= new (window.AudioContext||window.webkitAudioContext)();
+  const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+  osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(.035,audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);
+  osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+duration);
+ }catch(e){}
+}
+const soundBtn=document.getElementById('soundBtn');
+soundBtn.addEventListener('click',()=>{soundOn=!soundOn;soundBtn.textContent=soundOn?'♫ Sound: On':'♫ Sound: Off';beep(720,.09)});
+document.querySelectorAll('[data-sound]').forEach(el=>el.addEventListener('click',()=>beep(580,.06)));
+document.querySelectorAll('.folder,.contact a').forEach(el=>el.addEventListener('mouseenter',()=>beep(420,.025)));
+
+/* Animated button feedback */
+document.querySelectorAll('.btn.primary').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  if(btn.tagName==='A' && btn.getAttribute('href')?.startsWith('#')){
+   btn.classList.add('loading');setTimeout(()=>btn.classList.remove('loading'),650);
+  }
+ });
+});
+
+/* Ambient floating particles */
+const canvas=document.getElementById('particles'),ctx=canvas.getContext('2d');
+let w,h,dpr,particles=[];
+function resize(){
+ dpr=Math.min(window.devicePixelRatio||1,2);w=innerWidth;h=innerHeight;
+ canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+ particles=Array.from({length:Math.min(85,Math.floor(w/13))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.7+.35,vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.25,a:Math.random()*.55+.15}));
+}
+function animate(){
+ ctx.clearRect(0,0,w,h);
+ particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=w;if(p.x>w)p.x=0;if(p.y<0)p.y=h;if(p.y>h)p.y=0;
+  ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(205,158,255,${p.a})`;ctx.fill();
+ });
+ requestAnimationFrame(animate);
+}
+window.addEventListener('resize',resize);resize();animate();
+
+/* Google search suggestions */
+document.querySelectorAll('[data-query]').forEach(tag=>{
+ tag.addEventListener('click',()=>{document.getElementById('googleQuery').value=tag.dataset.query;document.getElementById('googleQuery').focus();beep(510,.04)});
+});
+
+/* Official Google Identity Services integration.
+   Set GOOGLE_CLIENT_ID to your OAuth 2.0 Web Client ID.
+   For production, set GOOGLE_VERIFY_ENDPOINT to your own HTTPS backend route
+   which verifies the ID token with Google before creating a session. */
+const GOOGLE_CLIENT_ID = 'YOUR_GOOGLE_OAUTH_WEB_CLIENT_ID.apps.googleusercontent.com';
+const GOOGLE_VERIFY_ENDPOINT = ''; // Example: https://your-domain.example/api/auth/google
+const googleStatus=document.getElementById('googleStatus');
+const googleButton=document.getElementById('googleButton');
+const googleSetupButton=document.getElementById('googleSetupButton');
+function googleCredentialCallback(response){
+ if(!response || !response.credential){googleStatus.textContent='Google did not return a sign-in credential.';return;}
+ if(!GOOGLE_VERIFY_ENDPOINT){
+  googleStatus.textContent='Google returned an identity token, but no verification server is configured. For safety, this page will not treat you as signed in. Configure an HTTPS backend to verify the token before creating a session.';
+  return;
+ }
+ googleStatus.textContent='Verifying your Google sign-in securely…';
+ fetch(GOOGLE_VERIFY_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'include',body:JSON.stringify({credential:response.credential})})
+ .then(async r=>{if(!r.ok)throw new Error('Verification failed ('+r.status+')');return r.json();})
+ .then(data=>{
+  if(!data || data.authenticated!==true)throw new Error('The server did not confirm the account.');
+  const user=document.getElementById('googleUser');
+  user.style.display='block';
+  user.textContent='Signed in'+(data.name?' as '+data.name:'')+(data.email?' · '+data.email:'');
+  googleStatus.textContent='Your server confirmed this Google account. Session is managed by your backend.';
+ }).catch(err=>{googleStatus.textContent='Could not verify sign-in: '+err.message;});
+}
+function setupGoogleSignIn(){
+ if(GOOGLE_CLIENT_ID.startsWith('YOUR_')){
+  googleStatus.textContent='Setup needed: create a Google OAuth 2.0 Web client in Google Cloud Console, add your website origin to Authorized JavaScript origins, then replace YOUR_GOOGLE_OAUTH_WEB_CLIENT_ID in this HTML. A backend token-verification endpoint is also required for a secure signed-in session.';
+  return;
+ }
+ if(!window.google || !google.accounts || !google.accounts.id){
+  googleStatus.textContent='Google Identity Services is still loading. Please try again in a moment.';
+  return;
+ }
+ google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:googleCredentialCallback});
+ googleButton.innerHTML='';
+ google.accounts.id.renderButton(googleButton,{theme:'filled_black',size:'large',shape:'pill',text:'signin_with',logo_alignment:'left',width:260});
+ googleStatus.textContent='Google sign-in button is ready. Your domain must be authorized in Google Cloud Console.';
+}
+googleSetupButton?.addEventListener('click',setupGoogleSignIn);
+
+</script>
+</body>
+</html>
