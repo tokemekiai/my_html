@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090414">
-<title>Moon Linux — Beyond the Ordinary</title>
+<title>Moon Linux Ultimate — Beyond the Ordinary</title>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
@@ -112,6 +112,37 @@ footer{width:min(1100px,calc(100% - 36px));margin:20px auto 0;border-top:1px sol
 .shortcut b{display:block;color:white;font-size:12px;margin-bottom:4px}
 @media(max-width:760px){.dashboard{grid-template-columns:1fr}.search-form{flex-direction:column}.search-form .btn{width:100%}.search-shortcuts{grid-template-columns:1fr 1fr}}
 
+
+/* Moon Linux Ultimate additions */
+:root{--cyan:#7dd3fc;--green:#a7f3d0}
+.nav{gap:8px}.navlinks{flex-wrap:wrap}.navlinks a{white-space:nowrap}
+.livebar{width:min(1100px,calc(100% - 36px));margin:100px auto -75px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;position:relative;z-index:2}
+.live-pill{padding:12px 17px;border:1px solid var(--line);border-radius:14px;background:rgba(18,10,32,.8);box-shadow:var(--glow);font:600 12px "Space Grotesk";color:#e9d5ff}
+.live-pill strong{color:#fff;font-variant-numeric:tabular-nums}
+.tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.toolbox{padding:22px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,rgba(35,18,55,.8),rgba(12,7,22,.92));min-width:0}
+.toolbox h3{font:700 19px "Space Grotesk";margin-bottom:12px}.toolbox p,.muted{font-size:12px;color:var(--muted);line-height:1.7}
+.field{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:#0b0614;color:white;outline:none;margin:7px 0}
+.field:focus{border-color:var(--pink);box-shadow:0 0 0 3px #a855f722}
+.toolrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.toolbtn{padding:10px 14px;border-radius:10px;border:1px solid #9b5de5;background:#6d28d9;color:white;cursor:pointer;font-weight:700;font-size:12px}
+.toolbtn.alt{background:#180e27;border-color:var(--line);color:#eadcff}
+.result{padding:12px;margin-top:10px;border:1px solid var(--line);border-radius:10px;background:#090510;color:#d8b4fe;min-height:42px;font:12px/1.6 "Space Grotesk";overflow-wrap:anywhere}
+.calc{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}
+.calc button{padding:14px 5px;border-radius:10px;border:1px solid var(--line);background:#1b1030;color:white;font-size:16px;cursor:pointer}
+.calc button:hover{background:#6d28d9}.calc .op{color:#f0abfc}.calc .wide{grid-column:span 2}
+#calcDisplay{text-align:right;font-size:25px;font-variant-numeric:tabular-nums}
+.game-wrap{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+#gameCanvas{width:100%;max-width:420px;aspect-ratio:1.5;background:#080511;border:1px solid var(--line);border-radius:12px;touch-action:manipulation}
+.kali-art{font:clamp(3px,.75vw,8px)/1.05 monospace;white-space:pre;overflow:hidden;color:#b9a0ff;text-shadow:0 0 12px #8b5cf6;margin:22px auto;max-width:100%;width:max-content;letter-spacing:0}
+.site-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:15px}
+.site-link{padding:14px;border:1px solid var(--line);border-radius:12px;background:#10091c;transition:.2s}.site-link:hover{border-color:var(--pink);transform:translateY(-3px)}
+.site-link b{display:block;font-size:13px}.site-link small{color:var(--muted);font-size:10px}
+.ble-status{display:inline-flex;gap:8px;align-items:center;color:#c4ffdc;font-size:12px}.ble-dot{width:8px;height:8px;border-radius:50%;background:#64748b}.ble-dot.on{background:#4ade80;box-shadow:0 0 12px #4ade80}
+#bleServices{max-height:230px;overflow:auto}.service-row{padding:9px;border-bottom:1px solid var(--line);font-size:11px;color:#d9c4f2;overflow-wrap:anywhere}
+@media(max-width:760px){.livebar{margin-top:88px;margin-bottom:-55px}.tool-grid{grid-template-columns:1fr}.site-grid{grid-template-columns:repeat(2,1fr)}.kali-art{font-size:clamp(2.1px,.72vw,5px)}.game-wrap{grid-template-columns:1fr}.nav{padding:10px}.navlinks.open{display:flex;flex-direction:column;align-items:stretch}.navlinks a{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
 </style>
 </head>
 <body>
@@ -122,7 +153,7 @@ footer{width:min(1100px,calc(100% - 36px));margin:20px auto 0;border-top:1px sol
   <a class="brand" href="#home">MOON<span> LINUX</span></a>
   <button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
   <nav class="navlinks" id="navlinks">
-    <a href="#home">Home</a><a href="#about">About</a><a href="#features">Features</a><a href="#search">Search</a><a href="#github">GitHub</a><a href="#contact">Contact</a>
+    <a href="#home">Home</a><a href="#about">About</a><a href="#features">Features</a><a href="#search">Search</a><a href="#kali">Kali</a><a href="#tools">Tools</a><a href="#bluetooth">Bluetooth</a><a href="#github">GitHub</a><a href="#contact">Contact</a>
   </nav>
   <button class="sound-btn" id="soundBtn">♫ Sound: Off</button>
 </header>
@@ -197,6 +228,98 @@ footer{width:min(1100px,calc(100% - 36px));margin:20px auto 0;border-top:1px sol
    <div id="googleUser"></div>
    <div id="googleStatus">Google sign-in is not configured yet. Add your Google OAuth Web Client ID in the JavaScript configuration to enable the official button.</div>
   </div>
+ </div>
+</section>
+
+
+<div class="livebar" aria-label="Live date and time">
+ <div class="live-pill">◷ LOCAL TIME <strong id="liveClock">--:--:--</strong></div>
+ <div class="live-pill">▦ DATE <strong id="liveDate">Loading…</strong></div>
+ <div class="live-pill">⌁ SYSTEM <strong>MOON ONLINE</strong></div>
+</div>
+
+<section class="section" id="kali">
+ <div class="section-head reveal"><div class="kicker">06 / Kali Linux corner</div><h2>Powered by curiosity. <span style="color:#c084fc">Built on Linux.</span></h2>
+ <p class="sub">A Kali Linux information and learning area inside Moon Linux. Kali is a separate Debian-based distribution focused on penetration testing and security auditing; this page does not turn a browser into a Kali terminal.</p></div>
+ <div class="feature-strip">
+  <div class="info-panel reveal">
+   <div class="kicker">Kali Linux ASCII emblem</div>
+   <pre class="kali-art" aria-label="Kali Linux dragon ASCII art">⠀⠀⠀⠀⠠⠤⠤⠤⠤⠤⣤⣤⣤⣄⣀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠉⠛⠛⠿⢶⣤⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⢀⣀⣀⣠⣤⣤⣴⠶⠶⠶⠶⠶⠶⠶⠶⠶⠿⠿⢿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠚⠛⠉⠉⠉⠀⠀⠀⠀⠀⠀⢀⣀⣀⣤⡴⠶⠶⠿⠿⠿⣧⡀⠀⠀⠀⠤⢄⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⢀⣠⡴⠞⠛⠉⠁⠀⠀⠀⠀⠀⠀⠀⢸⣿⣷⣶⣦⣤⣄⣈⡑⢦⣀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⣠⠔⠚⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣾⡿⠟⠉⠉⠉⠉⠙⠛⠿⣿⣮⣷⣤⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣿⡿⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⢻⣯⣧⡀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠻⢷⡤⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢿⣿⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠻⣿⣦⣤⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠙⠛⠛⠻⿿⠿⣿⣶⣶⣦⣄⣀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠻⣿⣯⡛⠻⢦⡀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠙⢿⣆⠀⠙⢆⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢻⣆⠀⠈⢣
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠻⡆⠀⠈
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⡀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠃⠀</pre>
+   <div class="actions" style="justify-content:flex-start"><a class="btn primary" href="https://www.kali.org/" target="_blank" rel="noopener">Official Kali website ↗</a><a class="btn secondary" href="https://www.kali.org/docs/" target="_blank" rel="noopener">Documentation ↗</a></div>
+  </div>
+  <div class="terminal reveal"><div class="bar"><i></i><i></i><i></i></div>
+   <div><b>moon@kali-lab</b>:~$ moonfetch</div><div>OS: <span class="green">Moon Linux</span></div><div>Security reference: <span class="green">Kali Linux</span></div><div>Base: Debian family</div><div>Focus: Security education</div><div>Mode: Authorized lab only</div><div><b>moon@kali-lab</b>:~$ <span class="green">_</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="tools">
+ <div class="section-head reveal"><div class="kicker">07 / Mini applications</div><h2>Useful tools. <span style="color:#c084fc">One dashboard.</span></h2><p class="sub">Live clock, quick Google search, calculator, and a small keyboard/tap-friendly arcade game. Tools run locally in this page.</p></div>
+ <div class="tool-grid">
+  <div class="toolbox reveal">
+   <h3>⌕ Quick web search</h3><p>Search Google or open common developer resources.</p>
+   <form id="quickSearch" action="https://www.google.com/search" method="GET" target="_blank"><input class="field" name="q" id="quickQuery" placeholder="Search the web…" required><div class="toolrow"><button class="toolbtn" type="submit">Search Google ↗</button><button class="toolbtn alt" type="button" id="clearSearch">Clear</button></div></form>
+   <div class="site-grid">
+    <a class="site-link" href="https://www.google.com/" target="_blank" rel="noopener"><b>Google</b><small>Search</small></a>
+    <a class="site-link" href="https://github.com/" target="_blank" rel="noopener"><b>GitHub</b><small>Code hosting</small></a>
+    <a class="site-link" href="https://www.kali.org/" target="_blank" rel="noopener"><b>Kali Linux</b><small>Security OS</small></a>
+    <a class="site-link" href="https://developer.mozilla.org/" target="_blank" rel="noopener"><b>MDN</b><small>Web docs</small></a>
+    <a class="site-link" href="https://www.debian.org/" target="_blank" rel="noopener"><b>Debian</b><small>Linux project</small></a>
+    <a class="site-link" href="https://www.python.org/" target="_blank" rel="noopener"><b>Python</b><small>Language</small></a>
+    <a class="site-link" href="https://stackoverflow.com/" target="_blank" rel="noopener"><b>Stack Overflow</b><small>Q&amp;A</small></a>
+    <a class="site-link" href="https://www.wikipedia.org/" target="_blank" rel="noopener"><b>Wikipedia</b><small>Reference</small></a>
+   </div>
+  </div>
+  <div class="toolbox reveal">
+   <h3>▦ Calculator</h3><p>Basic arithmetic calculator. Keyboard input is supported.</p>
+   <input id="calcDisplay" class="field" value="0" readonly aria-label="Calculator display">
+   <div class="calc" id="calcKeys">
+    <button data-calc="clear" class="op">AC</button><button data-calc="back">⌫</button><button data-calc="(">(</button><button data-calc=")" class="op">)</button>
+    <button data-calc="7">7</button><button data-calc="8">8</button><button data-calc="9">9</button><button data-calc="/" class="op">÷</button>
+    <button data-calc="4">4</button><button data-calc="5">5</button><button data-calc="6">6</button><button data-calc="*" class="op">×</button>
+    <button data-calc="1">1</button><button data-calc="2">2</button><button data-calc="3">3</button><button data-calc="-" class="op">−</button>
+    <button data-calc="0" class="wide">0</button><button data-calc=".">.</button><button data-calc="+" class="op">+</button><button data-calc="=" class="wide op">=</button>
+   </div><div class="result" id="calcStatus">Ready.</div>
+  </div>
+  <div class="toolbox reveal">
+   <h3>✦ Moon catcher</h3><p>Tap the glowing orb as many times as possible in 20 seconds. Works with touch or mouse.</p>
+   <div class="game-wrap"><canvas id="gameCanvas" width="420" height="280" aria-label="Moon catcher game"></canvas><div><div class="result">SCORE<br><strong id="gameScore" style="font-size:26px">0</strong></div><div class="result">TIME<br><strong id="gameTime" style="font-size:26px">20</strong></div><button class="toolbtn" id="gameStart">Start game</button></div></div>
+  </div>
+  <div class="toolbox reveal">
+   <h3>◷ Live system clock</h3><p>Uses your device's local date, time, and timezone.</p>
+   <div class="result" style="font-size:20px"><strong id="clockLarge">--:--:--</strong><br><span id="dateLarge" class="muted"></span></div>
+   <div class="result" id="timezone">Timezone: detecting…</div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="bluetooth">
+ <div class="section-head reveal"><div class="kicker">08 / Device connectivity</div><h2>Bluetooth LE <span style="color:#c084fc">device viewer.</span></h2><p class="sub">A merged, browser-based companion to your Bluetooth Detection page. The browser asks you to choose and approve a device; it cannot silently scan or track nearby devices.</p></div>
+ <div class="repo-panel reveal">
+  <div class="repo-top"><h3 class="repo-name">◉ BLE DEVICE INSPECTOR <span>v1.0</span></h3><span class="ble-status"><i class="ble-dot" id="bleDot"></i><b id="bleState">DISCONNECTED</b></span></div>
+  <p class="repo-desc">Web Bluetooth requires a supported browser and a secure context (HTTPS or localhost). Device availability and services vary by browser and device.</p>
+  <div class="toolrow"><button class="toolbtn" id="bleConnect">Choose Bluetooth device</button><button class="toolbtn alt" id="bleDisconnect" disabled>Disconnect</button><button class="toolbtn alt" id="bleExport" disabled>Export details</button></div>
+  <div class="tool-grid" style="margin-top:16px">
+   <div class="toolbox"><h3>Device details</h3><div class="result" id="bleInfo">No device selected. Choose a device to request access.</div></div>
+   <div class="toolbox"><h3>Services discovered</h3><div id="bleServices" class="result">No services yet.</div></div>
+  </div>
+  <p class="muted" id="bleMessage" style="margin-top:12px">Privacy: no device information is uploaded or stored by this page.</p>
  </div>
 </section>
 
@@ -339,6 +462,84 @@ function setupGoogleSignIn(){
  googleStatus.textContent='Google sign-in button is ready. Your domain must be authorized in Google Cloud Console.';
 }
 googleSetupButton?.addEventListener('click',setupGoogleSignIn);
+
+
+/* Ultimate dashboard: local date/time */
+function updateMoonClock(){
+ const now=new Date(),time=now.toLocaleTimeString(),date=now.toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+ ['liveClock','clockLarge'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=time});
+ ['liveDate','dateLarge'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=date});
+ const tz=document.getElementById('timezone');if(tz)tz.textContent='Timezone: '+(Intl.DateTimeFormat().resolvedOptions().timeZone||'Local');
+}
+updateMoonClock();setInterval(updateMoonClock,1000);
+
+/* Search helpers */
+document.getElementById('clearSearch')?.addEventListener('click',()=>{document.getElementById('quickQuery').value='';document.getElementById('quickQuery').focus()});
+
+/* Safe calculator: accepts only arithmetic characters, never evaluates arbitrary code */
+(()=>{
+ const display=document.getElementById('calcDisplay'),status=document.getElementById('calcStatus');let expr='';
+ function paint(){display.value=expr||'0'}
+ document.getElementById('calcKeys')?.addEventListener('click',e=>{
+  const key=e.target.closest('[data-calc]')?.dataset.calc;if(!key)return;
+  if(key==='clear'){expr='';status.textContent='Cleared.'}
+  else if(key==='back'){expr=expr.slice(0,-1)}
+  else if(key==='='){
+   if(!expr)return;
+   if(!/^[0-9+\-*/().\s]+$/.test(expr)){status.textContent='Invalid expression.';return}
+   try{const result=Function('"use strict";return ('+expr+')')();if(!Number.isFinite(result))throw Error();expr=String(Number(result.toFixed(10)));status.textContent='Calculated.'}
+   catch{status.textContent='Check your expression.'}
+  }else if(expr.length<48){expr+=key}
+  paint();
+ });
+})();
+
+/* Moon catcher mini-game */
+(()=>{
+ const c=document.getElementById('gameCanvas');if(!c)return;const g=c.getContext('2d');
+ let score=0,left=20,running=false,orb={x:210,y:140,r:19},timer=null;
+ function draw(){
+  g.clearRect(0,0,c.width,c.height);g.fillStyle='#0a0613';g.fillRect(0,0,c.width,c.height);
+  for(let i=0;i<28;i++){g.fillStyle='rgba(220,190,255,.4)';g.fillRect((i*71)%420,(i*43)%280,2,2)}
+  const grad=g.createRadialGradient(orb.x-6,orb.y-7,2,orb.x,orb.y,orb.r*2.4);grad.addColorStop(0,'#fff');grad.addColorStop(.35,'#e9b7ff');grad.addColorStop(1,'rgba(139,92,246,0)');
+  g.fillStyle=grad;g.beginPath();g.arc(orb.x,orb.y,orb.r*2.4,0,Math.PI*2);g.fill();
+  g.fillStyle='#d8b4fe';g.beginPath();g.arc(orb.x,orb.y,orb.r,0,Math.PI*2);g.fill();
+  g.fillStyle='#10071c';g.beginPath();g.arc(orb.x+9,orb.y-7,orb.r*.8,0,Math.PI*2);g.fill();
+  if(!running){g.fillStyle='#e9d5ff';g.font='14px sans-serif';g.textAlign='center';g.fillText(left===0?'Time up — start again':'Press Start, then tap the moon',210,255)}
+ }
+ function move(){orb.x=28+Math.random()*364;orb.y=28+Math.random()*215}
+ c.addEventListener('pointerdown',e=>{if(!running)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)*c.width/r.width,y=(e.clientY-r.top)*c.height/r.height;if(Math.hypot(x-orb.x,y-orb.y)<orb.r*2){score++;document.getElementById('gameScore').textContent=score;move();draw();if(typeof beep==='function')beep(680,.04)}});
+ document.getElementById('gameStart').addEventListener('click',()=>{clearInterval(timer);score=0;left=20;running=true;document.getElementById('gameScore').textContent='0';document.getElementById('gameTime').textContent=left;move();draw();timer=setInterval(()=>{left--;document.getElementById('gameTime').textContent=left;if(left<=0){running=false;clearInterval(timer)}draw()},1000)});
+ draw();
+})();
+
+/* Bluetooth LE: explicit user-selected device access only */
+(()=>{
+ const $=id=>document.getElementById(id);let bleDevice=null,bleServer=null,bleSummary=null;
+ const known={'0000180f-0000-1000-8000-00805f9b34fb':'Battery Service','0000180a-0000-1000-8000-00805f9b34fb':'Device Information','00001800-0000-1000-8000-00805f9b34fb':'Generic Access','00001801-0000-1000-8000-00805f9b34fb':'Generic Attribute'};
+ function message(t){$('bleMessage').textContent=t}
+ function status(on){$('bleDot').classList.toggle('on',on);$('bleState').textContent=on?'CONNECTED':'DISCONNECTED';$('bleDisconnect').disabled=!on;$('bleExport').disabled=!bleSummary}
+ function disconnected(){status(false);message('Device disconnected.')}
+ $('bleConnect').addEventListener('click',async()=>{
+  if(!navigator.bluetooth){message('Web Bluetooth is not available in this browser. Try a supported Chromium browser over HTTPS or localhost.');return}
+  try{
+   message('Waiting for you to choose a Bluetooth device…');
+   bleDevice=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:Object.keys(known)});
+   bleDevice.addEventListener('gattserverdisconnected',disconnected);
+   message('Connecting to the device you selected…');
+   bleServer=await bleDevice.gatt.connect();
+   const svcs=await bleServer.getPrimaryServices();
+   bleSummary={name:bleDevice.name||'Unnamed device',id:bleDevice.id,connected:true,services:svcs.map(s=>({uuid:s.uuid,name:known[s.uuid]||'Custom service'})),checkedAt:new Date().toISOString()};
+   $('bleInfo').textContent='Name: '+bleSummary.name+'\\nDevice ID: '+bleSummary.id+'\\nConnected: Yes\\nServices: '+svcs.length;
+   $('bleServices').innerHTML='';
+   if(!svcs.length)$('bleServices').textContent='No primary services exposed.';
+   svcs.forEach(s=>{const d=document.createElement('div');d.className='service-row';d.textContent=(known[s.uuid]||'Service')+' — '+s.uuid;$('bleServices').appendChild(d)});
+   status(true);message('Connected. Only the device and services you approved are shown.');
+  }catch(err){message(err.name==='NotFoundError'?'No device was selected.':('Bluetooth error: '+err.message));}
+ });
+ $('bleDisconnect').addEventListener('click',()=>{if(bleDevice?.gatt?.connected)bleDevice.gatt.disconnect();disconnected()});
+ $('bleExport').addEventListener('click',()=>{if(!bleSummary)return;const blob=new Blob([JSON.stringify(bleSummary,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='moon-linux-ble-device.json';a.click();URL.revokeObjectURL(url)});
+})();
 
 </script>
 </body>
